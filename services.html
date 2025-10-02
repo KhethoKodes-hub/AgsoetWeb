@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Agsoet Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #6a1b9a;
+            --dark-purple: #4a148c;
+            --light-purple: #9c4dcc;
+            --primary-yellow: #ffd54f;
+            --dark-yellow: #ffb300;
+            --light-yellow: #ffecb3;
+            --light-bg: #f8f5f0;
+            --dark-text: #2c2c2c;
+            --light-text: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--primary-yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-purple);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-purple);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-top: 80px;
+            height: 40vh;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -80px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .page-header-content {
+            text-align: center;
+            color: var(--light-text);
+            z-index: 2;
+            padding: 0 5%;
+            max-width: 900px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: slideUp 1s ease;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            animation: slideUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Services Section */
+        .services-main {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--primary-purple);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-yellow);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--light-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(106, 27, 154, 0.25);
+            border-color: var(--primary-purple);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.5s ease;
+            color: var(--primary-purple);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #6b6b6b;
+            line-height: 1.7;
+        }
+
+        /* Service Details Section */
+        .service-details {
+            background: linear-gradient(to bottom, var(--light-yellow), #ffffff);
+            padding: 6rem 5%;
+        }
+
+        .details-tabs {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-purple);
+            color: white;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: var(--light-yellow);
+            transform: translateY(-3px);
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content h3 {
+            color: var(--primary-purple);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .tab-content ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .tab-content li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .tab-content li:last-child {
+            border-bottom: none;
+        }
+
+        .tab-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-purple);
+            font-weight: bold;
+        }
+
+        /* Tangible Support Section */
+        .tangible-support {
+            padding: 6rem 5%;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .support-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(106, 27, 154, 0.15);
+            border-color: var(--primary-purple);
+        }
+
+        .support-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-purple);
+        }
+
+        .support-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+        }
+
+        .support-card p {
+            line-height: 1.7;
+            color: #4a4a4a;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--primary-purple);
+            color: white;
+            padding: 6rem 5%;
+        }
+
+        .stats .section-title {
+            color: var(--primary-yellow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary-yellow);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Future Plans Section */
+        .future-plans {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .plans-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .plans-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+        }
+
+        .plans-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .plans-highlights {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .plans-highlights:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(106, 27, 154, 0.15);
+            border-color: var(--primary-purple);
+        }
+
+        .plans-highlights h3 {
+            color: var(--primary-purple);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .plans-list {
+            list-style: none;
+        }
+
+        .plans-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .plans-list li:last-child {
+            border-bottom: none;
+        }
+
+        .plans-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-purple);
+            font-weight: bold;
+        }
+
+        /* Process Section */
+        .process {
+            background: #2c2c2c;
+            color: white;
+            padding: 6rem 5%;
+        }
+
+        .process .section-title {
+            color: var(--primary-yellow);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .step:hover {
+            background: rgba(255, 213, 79, 0.15);
+            transform: translateY(-10px);
+            border-color: var(--primary-yellow);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-yellow);
+            color: var(--primary-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-yellow);
+        }
+
+        .step p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+
+        .cta-btn.primary {
+            background: var(--primary-yellow);
+            color: var(--primary-purple);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn.primary:hover {
+            background: var(--light-yellow);
+        }
+
+        .cta-btn.secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            color: var(--primary-yellow);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-yellow);
+            color: var(--primary-purple);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-bottom p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .services-grid, .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid,
+            .support-grid,
+            .plans-content,
+            .process-steps,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .tabs-header {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <i class="fas fa-hands-helping logo-icon"></i>
+            Agsoet Foundation
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>Our Services</h1>
+            <p>Comprehensive support for Grade 12 learners on their educational journey</p>
+        </div>
+    </section>
+
+    <section class="services-main">
+        <h2 class="section-title">How We Support Learners</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>University & College Application Support</h3>
+                <p>We guide learners through university and college applications and assist with fee payments for partnered institutions. Our team provides personalized assistance to ensure every student finds the right educational path.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Career Development and Funding</h3>
+                <p>We link learners to bursary and learnership opportunities from private sponsors. Our network connects students with funding options and career pathways that align with their aspirations and skills.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Mentorship and Emotional Support</h3>
+                <p>We offer peer mentoring and motivational sessions to support learners emotionally and academically. Our mentorship program pairs students with successful graduates who provide guidance and encouragement.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-details">
+        <h2 class="section-title">Service Details</h2>
+        <div class="details-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="tab1">
+                    <i class="fas fa-graduation-cap"></i> Application Support
+                </button>
+                <button class="tab-btn" data-tab="tab2">
+                    <i class="fas fa-search-dollar"></i> Funding Assistance
+                </button>
+                <button class="tab-btn" data-tab="tab3">
+                    <i class="fas fa-users"></i> Mentorship Program
+                </button>
+            </div>
+            <div class="tab-content active" id="tab1">
+                <h3>Comprehensive Application Support</h3>
+                <p>Our application support service provides end-to-end guidance for learners navigating the complex process of applying to higher education institutions.</p>
+                <ul>
+                    <li>Personalized university and college selection based on interests and academic performance</li>
+                    <li>Step-by-step assistance with application forms and documentation</li>
+                    <li>Essay and personal statement review and feedback</li>
+                    <li>Application fee assistance for partnered institutions</li>
+                    <li>Deadline tracking and reminder system</li>
+                    <li>Interview preparation and mock sessions</li>
+                </ul>
+            </div>
+            <div class="tab-content" id="tab2">
+                <h3>Funding and Bursary Assistance</h3>
+                <p>We connect learners with financial support opportunities to make higher education accessible regardless of economic background.</p>
+                <ul>
+                    <li>Comprehensive bursary and scholarship database</li>
+                    <li>Personalized funding opportunity matching</li>
+                    <li>Application assistance for financial aid programs</li>
+                    <li>Partnerships with private sponsors and corporations</li>
+                    <li>Financial literacy workshops</li>
+                    <li>Student loan guidance and advice</li>
+                </ul>
+            </div>
+            <div class="tab-content" id="tab3">
+                <h3>Mentorship and Emotional Support Program</h3>
+                <p>Our mentorship program provides the emotional and academic support learners need to thrive during the challenging Grade 12 year.</p>
+                <ul>
+                    <li>One-on-one pairing with university student mentors</li>
+                    <li>Regular check-ins and progress monitoring</li>
+                    <li>Study skills and time management workshops</li>
+                    <li>Stress management and mental health support</li>
+                    <li>Career guidance and exploration sessions</li>
+                    <li>Peer support groups and networking opportunities</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="tangible-support">
+        <h2 class="section-title">Tangible Support</h2>
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="support-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Study Snack Packs</h3>
+                <p>We distribute study packs containing nutritious snacks and motivational notes to support learners during late-night exam preparation. These packs help sustain energy and morale during critical study periods.</p>
+            </div>
+            <div class="support-card">
+                <div class="support-icon"><i class="fas fa-pencil-alt"></i></div>
+                <h3>Educational Kits</h3>
+                <p>Through corporate sponsorships, we provide branded stationery packs and digital tools, including notebooks, pens, and USB drives with offline study resources. These kits ensure students have the basic tools needed for academic success.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <h2 class="section-title">Our Impact in Numbers</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Students Assisted</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1,000+</div>
+                <div class="stat-label">Snack Packs Distributed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">8+</div>
+                <div class="stat-label">University Partners</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">School Partnerships</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="future-plans">
+        <h2 class="section-title">Future Initiatives</h2>
+        <div class="plans-content">
+            <div class="plans-text">
+                <p>Our commitment to supporting Grade 12 learners continues to grow. We're constantly developing new initiatives to expand our reach and enhance our impact across South Africa.</p>
+                <p>Through strategic partnerships and community engagement, we aim to create sustainable pathways to success for every learner we serve.</p>
+                <p>With your support, we can reach more learners in underserved communities and provide them with the tools they need to succeed in their educational journeys.</p>
+            </div>
+            <div class="plans-highlights">
+                <h3>Upcoming Projects</h3>
+                <ul class="plans-list">
+                    <li>Expansion into five additional provinces</li>
+                    <li>Launch of mobile career units to reach remote areas</li>
+                    <li>Development of a digital career hub with bursary access</li>
+                    <li>Distribution of branded corporate study kits</li>
+                    <li>Employment of additional staff to scale our impact</li>
+                    <li>Partnership with 10+ additional schools</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <h2 class="section-title">Our Process</h2>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Assessment</h3>
+                <p>We identify learners' needs, aspirations, and challenges through personalized consultations.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Guidance</h3>
+                <p>We provide tailored advice on educational pathways, career options, and application processes.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Support</h3>
+                <p>We assist with applications, funding searches, and provide emotional support throughout the journey.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Follow-up</h3>
+                <p>We maintain contact with learners to ensure successful transitions to higher education or careers.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="section-title">Ready to Get Support?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">Whether you're a learner seeking guidance, a parent looking for support, or an educator wanting to partner with us—we're here to help.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="cta-btn primary">Get Support Now</a>
+                <a href="contact.html" class="cta-btn secondary">Become a Partner</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Agsoet Foundation</h3>
+                <p>A movement of hope for South Africa's Grade 12 learners, transforming barriers into stepping stones toward success.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Application Support</a></li>
+                    <li><a href="#">Career Development</a></li>
+                    <li><a href="#">Mentorship Programs</a></li>
+                    <li><a href="#">Study Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Get Involved</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Become a Partner</a></li>
+                    <li><a href="#">Volunteer With Us</a></li>
+                    <li><a href="#">Make a Donation</a></li>
+                    <li><a href="#">Sponsor a Learner</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Agsoet Foundation Pty (Ltd). All rights reserved. | Transforming lives, one learner at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Tab functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

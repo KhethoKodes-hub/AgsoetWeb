@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Agsoet Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #6a1b9a;
+            --dark-purple: #4a148c;
+            --light-purple: #9c4dcc;
+            --primary-yellow: #ffd54f;
+            --dark-yellow: #ffb300;
+            --light-yellow: #ffecb3;
+            --light-bg: #f8f5f0;
+            --dark-text: #2c2c2c;
+            --light-text: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--primary-yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-purple);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-purple);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-top: 80px;
+            height: 40vh;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -80px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .page-header-content {
+            text-align: center;
+            color: var(--light-text);
+            z-index: 2;
+            padding: 0 5%;
+            max-width: 900px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: slideUp 1s ease;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            animation: slideUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Sections */
+        .about-section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--primary-purple);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-yellow);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .founder-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .founder-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(106, 27, 154, 0.15);
+            border-color: var(--primary-purple);
+        }
+
+        .founder-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .founder-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-card .title {
+            color: var(--primary-purple);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Values Section */
+        .values {
+            background: linear-gradient(to bottom, var(--light-yellow), #ffffff);
+            padding: 6rem 5%;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--light-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(106, 27, 154, 0.25);
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.5s ease;
+            color: var(--primary-purple);
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .value-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: #6b6b6b;
+            line-height: 1.7;
+        }
+
+        /* Vision & Mission Section */
+        .vision-mission {
+            padding: 6rem 5%;
+        }
+
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .vm-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .vm-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--light-purple));
+        }
+
+        .vm-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(106, 27, 154, 0.15);
+            border-color: var(--primary-purple);
+        }
+
+        .vm-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary-purple);
+            margin-bottom: 1.5rem;
+        }
+
+        .vm-card p {
+            line-height: 1.8;
+            color: #4a4a4a;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            background: linear-gradient(to bottom, #ffffff, var(--light-yellow));
+            padding: 6rem 5%;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: var(--primary-purple);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 30px;
+            position: relative;
+            margin: 2rem 0;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            justify-content: flex-start;
+            padding-left: 30px;
+            padding-right: 0;
+            left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            width: 100%;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(106, 27, 154, 0.15);
+            border-color: var(--primary-purple);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: var(--primary-yellow);
+            border: 4px solid var(--primary-purple);
+            top: 50%;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+            right: auto;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary-purple);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-text);
+        }
+
+        /* Achievements Section */
+        .achievements {
+            padding: 6rem 5%;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(106, 27, 154, 0.2);
+            border-color: var(--primary-purple);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+            min-width: 60px;
+        }
+
+        .achievement-content h3 {
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+        }
+
+        .achievement-content p {
+            color: #6b6b6b;
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team {
+            background: var(--primary-purple);
+            color: white;
+            padding: 6rem 5%;
+        }
+
+        .team .section-title {
+            color: var(--primary-yellow);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary-yellow);
+        }
+
+        .team-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary-yellow);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-purple);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .team-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .role {
+            color: var(--primary-yellow);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem 3rem;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.08);
+            border-color: white;
+        }
+
+        .contact-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .contact-item p {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            color: var(--primary-yellow);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-yellow);
+            color: var(--primary-purple);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-bottom p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .values-grid, .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .vm-grid,
+            .achievements-grid,
+            .values-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-container::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+                padding-left: 70px;
+            }
+
+            .timeline-item::after {
+                left: 20px;
+                right: auto;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <i class="fas fa-hands-helping logo-icon"></i>
+            Agsoet Foundation
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>About Agsoet Foundation</h1>
+            <p>Learn about our journey, mission, and the impact we're making in South Africa</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Founded in 2022 by Itumeleng Soetsane, a second-year Safety Management student at North-West University, the Agsoet Foundation was born in response to the many challenges faced by Grade 12 learners in South Africa. These challenges—ranging from financial hardship to emotional stress—often derail bright futures.</p>
+                <p>Agsoet Foundation aims to bridge this gap by offering holistic support and restoring hope to learners, especially in rural and township communities. The organisation is more than a service provider—it is a movement of hope, a guiding hand, and a catalyst for change.</p>
+                <p>From our humble beginnings, we've grown into a recognized force for youth empowerment, earning recognition from major institutions and expanding our reach across multiple provinces.</p>
+            </div>
+            <div class="founder-card">
+                <div class="founder-image"><i class="fas fa-user-graduate"></i></div>
+                <h3>Itumeleng Soetsane</h3>
+                <p class="title">Founder & Visionary</p>
+                <p>North-West University Safety Management Student</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values">
+        <h2 class="section-title">Our Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-heart"></i></div>
+                <h3>Compassion</h3>
+                <p>We approach every learner with empathy and understanding, recognizing the unique challenges they face in their educational journey.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Collaboration</h3>
+                <p>We believe in the power of partnerships - working with schools, communities, and sponsors to create lasting impact.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Empowerment</h3>
+                <p>We equip learners with the tools, knowledge, and confidence to take control of their futures and achieve their dreams.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision-mission">
+        <h2 class="section-title">Our Vision & Mission</h2>
+        <div class="vm-grid">
+            <div class="vm-card">
+                <h3>Our Vision</h3>
+                <p>To unlock the full potential of every Grade 12 learner in South Africa by transforming barriers into stepping stones toward higher education, meaningful careers, and lifelong success.</p>
+            </div>
+            <div class="vm-card">
+                <h3>Our Mission</h3>
+                <p>Agsoet Foundation aims to guide and support Grade 12 learners from disadvantaged communities by helping them access higher education and career opportunities. Our mission is to remove financial and emotional barriers so that every learner can take the next step with confidence and hope.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline">
+        <h2 class="section-title">Our Journey</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2022</div>
+                    <h3>Foundation Established</h3>
+                    <p>Agsoet Foundation was founded by Itumeleng Soetsane to address educational challenges faced by Grade 12 learners.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <h3>First Partnerships Formed</h3>
+                    <p>Established partnerships with 3 schools and assisted over 200 students with university applications.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h3>Expansion & Recognition</h3>
+                    <p>Expanded services to 5 provinces and received our first corporate sponsorship for study snack packs.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <h3>Eskom Recognition</h3>
+                    <p>Honored with Eskom Recognition for "Innovative Youth Empowerment in Education" and reached 500+ students.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievements">
+        <h2 class="section-title">Our Achievements</h2>
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+                <div class="achievement-content">
+                    <h3>Eskom Recognition (2025)</h3>
+                    <p>Honored for "Innovative Youth Empowerment in Education" by one of South Africa's leading organizations.</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon"><i class="fas fa-microphone"></i></div>
+                <div class="achievement-content">
+                    <h3>Riverside High School Partnership</h3>
+                    <p>Served as keynote speakers for the school's career guidance program, impacting over 200 learners.</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="achievement-content">
+                    <h3>500+ Students Assisted</h3>
+                    <p>Successfully guided over 500 students through university and college applications.</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon"><i class="fas fa-handshake"></i></div>
+                <div class="achievement-content">
+                    <h3>5+ School Partnerships</h3>
+                    <p>Established meaningful partnerships with schools including General Smuts High and Riverside High.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team">
+        <h2 class="section-title">Our Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-image">IS</div>
+                <h3>Itumeleng Soetsane</h3>
+                <p class="role">Founder & Director</p>
+                <p>Visionary leader driving the foundation's mission to empower Grade 12 learners across South Africa.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-image"><i class="fas fa-users"></i></div>
+                <h3>Volunteer Network</h3>
+                <p class="role">Mentors & Support Staff</p>
+                <p>Dedicated volunteers providing mentorship, application support, and emotional guidance to learners.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-image"><i class="fas fa-handshake"></i></div>
+                <h3>Partnership Team</h3>
+                <p class="role">School & Corporate Liaisons</p>
+                <p>Building relationships with schools and sponsors to expand our reach and impact.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">Whether you're a learner seeking support, a school looking to partner, or a sponsor wanting to make a difference—we'd love to hear from you.</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3><i class="fas fa-phone"></i> Call Us</h3>
+                <p>067 061 7097</p>
+            </div>
+            <div class="contact-item">
+                <h3><i class="fas fa-envelope"></i> Email Us</h3>
+                <p>info@agsoetfoundation.org</p>
+            </div>
+            <div class="contact-item">
+                <h3><i class="fas fa-map-marker-alt"></i> Visit Us</h3>
+                <p>1006 Zone 6, Sebokeng, Gauteng</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Agsoet Foundation</h3>
+                <p>A movement of hope for South Africa's Grade 12 learners, transforming barriers into stepping stones toward success.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Application Support</a></li>
+                    <li><a href="#">Career Development</a></li>
+                    <li><a href="#">Mentorship Programs</a></li>
+                    <li><a href="#">Study Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Get Involved</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Become a Partner</a></li>
+                    <li><a href="#">Volunteer With Us</a></li>
+                    <li><a href="#">Make a Donation</a></li>
+                    <li><a href="#">Sponsor a Learner</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Agsoet Foundation Pty (Ltd). All rights reserved. | Transforming lives, one learner at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
