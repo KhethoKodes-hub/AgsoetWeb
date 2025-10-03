@@ -103,15 +103,20 @@
 
         /* Hero Section */
         .hero {
-            margin-top: 80px;
-            height: 90vh;
-            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
+    margin-top: 80px;
+    height: 90vh;
+    background-image: 
+        linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%),
+url('../assets/hero.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
 
         .hero::before {
             content: '';
@@ -733,7 +738,7 @@
         <h2 class="section-title">Empowering Futures Since 2022</h2>
         <div class="about-content">
             <div class="about-text">
-                <p>Founded by Itumeleng Soetsane, a visionary Safety Management student at North-West University, the Agsoet Foundation emerged from a deep understanding of the challenges faced by Grade 12 learners across South Africa.</p>
+                <p>Founded in 2022, the Agsoet Foundation emerged from a deep understanding of the challenges faced by Grade 12 learners across South Africa.</p>
                 <p>We're more than a service provider—we're a guiding hand, a catalyst for change, and a movement dedicated to restoring hope to learners in rural and township communities.</p>
                 <p>From financial hardship to emotional stress, we transform obstacles into opportunities, ensuring every learner can pursue higher education and meaningful careers with confidence.</p>
             </div>
